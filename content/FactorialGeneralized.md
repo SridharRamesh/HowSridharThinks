@@ -3,6 +3,7 @@ title: "The Generalized Factorial"
 date: 2018-06-27
 ---
 Suppose you wanted to extend the factorial function to arbitrary arguments. How might you do it?
+<!--more-->
 
 Well, of course, there are a million ways to do it. (Where "a million" = "infinitely many"). You could say the factorial function is the normal thing at natural numbers, and $$\sqrt{7}$$ everywhere else. This wouldn't be a very useful extension, but it technically qualifies.
 

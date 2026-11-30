@@ -26,7 +26,9 @@ When we want a linear correspondence where translation on one side corresponds t
 
 Actually, we can't turn multiplication by $$n^s$$ into translation by $$n$$. Because multiplication by $$n^s$$ followed by multiplication by $$m^s$$ is multiplication by $$(nm)^s$$, not $$(n + m)^s$$. So instead, we should think of the indicator function for $$n \leq x$$ in a different way: this is the indicator function for $$1 \leq x$$ dilated by a multiplicative factor, rather than the indicator function for $$0 \leq x$$ translated by an additive factor. Put another way, if we set $$t = \log(x)$$, then multiplicative dilations of functions of $$x$$ correspond to additive translations of functions of $$t$$. We want multiplication by $$n^s$$ to correspond to dilation of functions of $$x$$ by $$n$$, which means translation of functions of $$t$$ by $$\log(n)$$.
 
-Now everything is easy enough: Given a function $$F(s)$$, let us say that $$\hat{F}(x)$$ is the Laplace-Fourier transform of $$F(s)/s$$, as a function of $$t$$, then evaluated at $$t = \log(x)$$, using the Laplace-Fourier transform that sends $$1/s$$ to the Heaviside step function $$u(t)$$ and under which multiplication by $$\exp(ks)$$ is turned into translation of functions of $$t$$ by $$k$$. \[Keep in mind that, as with Laplace-Fourier transforms in general, we must also therefore have correspondingly that translation by $$k$$ turns into multiplication by $$\exp(-kt)$$.\]
+Now everything is easy enough: Given a function $$F(s)$$, let us say that $$\hat{F}(x)$$ is the Laplace-Fourier transform of $$F(s)/s$$, as a function of $$t$$, then evaluated at $$t = \log(x)$$, using the Laplace-Fourier transform that sends $$1/s$$ to the Heaviside step function $$u(t)$$ and under which multiplication by $$\exp(ks)$$ is turned into translation of functions of $$t$$ by $$k$$ "to the right".[^WhichFourier] \[Keep in mind that, as with Laplace-Fourier transforms in general, we must also therefore have correspondingly that translation by $$k$$ "to the right" turns into multiplication by $$\exp(-kt)$$.\]
+
+[^WhichFourier]: Specifically, this is the Laplace-Fourier transform which sends $$f$$ to $$t \mapsto -\frac{1}{2 \pi i} \int_{c - i \infty}^{c + i\infty} f(s) e^{-st} ds$$, for some negative $$c$$. Note that the use of negative $$c$$ results in the output being a Heaviside step function, rather than a signum function. For our purposes, we will specifically want $$c < -1$$ (i.e., in the region of convergence of $$Z$$), to justify transforming the series definition of $$Z$$-derived functions term-by-term. But this post is just about moralities, and not about the formalities including justifications of commuting limits...
 
 Thus, $$\hat{L}$$ will become $$\psi$$.
 
@@ -48,11 +50,21 @@ What about the remaining exponential-polynomial factors in $$Z(s)$$, of the form
 
 For our $$Z(s)$$, it turns out that we can study the order of growth in the complex plane and confirm that these factors in $$Z(s)$$ die off at $$n > 1$$. But even if we didn't know that, we could ignore these terms at $$x > 1$$ anyway.[^IgnoreDiracs]
 
+[^IgnoreDiracs]: Well, we could ignore finitely many of them. It's not quite correct to suppose we can reduce ANY function exp(g(s)) for entire g to just exp(g(0) + g'(0)s), even when g is non-polynomial, except via our cheating and commuting limits without justification. But again, in the case of interest, we can bound the growth rate of Z(s) to justify everything, via [the functional equation](@/HurwitzFunctional.md).
+
 So that's it. At $$x > 1$$, we have that $$\psi(x)$$ is the sum of terms $$z \frac{x^{-k}}{k}$$ for each zero of $$Z$$ [^zeronegate] at $$k$$ of integer multiplicity $$z$$ (including poles as negative multiplicity), plus an additive constant.[^TheConstant]
+
+[^zeronegate]: Note that the zeros of $$Z(s) = \zeta(-s)$$ are the negations of the zeros of $$\zeta$$ as traditionally defined, so we can also say that $$\psi(x)$$ has a term $$-\frac{x^k}{k}$$ for each zero at $$k$$ of $$\zeta$$ and a term $$\frac{x^k}{k}$$ for each pole at $$k$$ of $$\zeta$$, counted with multiplicity.
+
+[^TheConstant]: Specifically, the constant is $$L(0) = Z'(0)/Z(0)$$, which we can with some work relate to the [factorial constant](@/Stirling.md) and thus show is $$-\ln(2\pi)$$.
 
 Also, this series is conditionally convergent and needs to have it terms bundled just so, and also this series doesn't converge exactly to $$\psi(x)$$ at its jump discontinuities, but to the halfway point, as is typical for Fourier series decomposition, but nevermind such formalities for now. Similarly, we've been commuting limits all over the place (e.g., commuting infinite sums and the integrals defining Laplace-Fourier transforms) and whatnot. All sorts of things which a rigorous treatment would pay more care to. But here, we only care about the moralities and not the formalities.
 
 In particular, the rate of growth for $$\psi(x)$$ will thus be controlled by the zeros or poles of $$Z(s)$$ of most negative real component. There are none with real component below $$-1$$ (as this is where $$Z(s)$$ is absolutely convergent to a nonzero value), and there is a pole of multiplicity $$1$$ at $$s = -1$$ (from the harmonic series) but no other zeros or poles with real component $$-1$$ [^criticalline]. This means $$\psi(x) \approx x$$. The Riemann Hypothesis asserts that the next most negative real component of a critical point of $$Z$$ is at real component $$-\frac{1}{2}$$, so that the next terms in the expansion of $$\psi(x)$$ grow of order comparable to $$\sqrt{x}$$ [^ordertechnicality].
+
+[^criticalline]: I haven't proven in this post that there are no other zeros or poles of $$Z$$ with real component $$-1$$, other than the pole from the harmonic series. I've just shown that this is morally equivalent to the Prime Number Theorem. We can rule out that there are any other poles anywhere in $$Z$$ by the constructions of its analytic continuation given [here](@/DifferenceEquationZeta.md) or [here](@/AlternatingSeries.md). But proving the absence of any zeros on the critical line comes from an argument I will have to spell out in another post another time: any such point could be bundled with its conjugate, and the combined effect of the two on the distribution of the primes would be something strong enough that we can rule it out. TODO.
+
+[^ordertechnicality]: If you care about such technicalities, the remainder term would not be $$O(\sqrt{x})$$, but would be $$O(x^{\frac{1}{2} + \epsilon})$$ for every $$\epsilon > 0$$.
 
 # Other prime counting functions
 
@@ -85,13 +97,3 @@ For what it's worth, another site that discusses this rather nicely is <http://e
 
 ****
 Footnotes:
-
-[^zeronegate]: Note that the zeros of $$Z(s) = \zeta(-s)$$ are the negations of the zeros of $$\zeta$$ as traditionally defined, so we can also say that $$\psi(x)$$ has a term $$-\frac{x^k}{k}$$ for each zero at $$k$$ of $$\zeta$$ and a term $$\frac{x^k}{k}$$ for each pole at $$k$$ of $$\zeta$$, counted with multiplicity.
-
-[^criticalline]: I haven't proven in this post that there are no other zeros or poles of $$Z$$ with real component $$-1$$, other than the pole from the harmonic series. I've just shown that this is morally equivalent to the Prime Number Theorem. We can rule out that there are any other poles anywhere in $$Z$$ by the constructions of its analytic continuation given [here](@/DifferenceEquationZeta.md) or [here](@/AlternatingSeries.md). But proving the absence of any zeros on the critical line comes from an argument I will have to spell out in another post another time: any such point could be bundled with its conjugate, and the combined effect of the two on the distribution of the primes would be something strong enough that we can rule it out. TODO.
-
-[^ordertechnicality]: If you care about such technicalities, the remainder term would not be $$O(\sqrt{x})$$, but would be $$O(x^{\frac{1}{2} + \epsilon})$$ for every $$\epsilon > 0$$.
-
- [^TheConstant]: Specifically, the constant is $$L(0) = Z'(0)/Z(0)$$, which we can with some work relate to the [factorial constant](@/Stirling.md) and thus show is $$-\ln(2\pi)$$.
-
- [^IgnoreDiracs]: Well, we could ignore finitely many of them. It's not quite correct to suppose we can reduce ANY function exp(g(s)) for entire g to just exp(g(0) + g'(0)s), even when g is non-polynomial, except via our cheating and commuting limits without justification. But again, in the case of interest, we can bound the growth rate of Z(s) to justify everything, via [the functional equation](@/HurwitzFunctional.md).
