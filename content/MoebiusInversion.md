@@ -2,7 +2,7 @@
 title: "Möbius Inversion"
 date: 2019-11-25
 ---
-Let $$\leq$$ be an arbitrary binary relation (not necessarily transitive or reflexive, despite the notation). We will impose one condition: $$\{y \mid y \leq x\}$$ should be finite for every $$x$$ (this finiteness condition can maybe be relaxed in some form for what we're doing here, but for now we'll impose it).
+Let $$\leq$$ be an arbitrary binary relation (not necessarily transitive or reflexive, despite the notation). We will impose one condition: $$\\{y \mid y \leq x\\}$$ should be finite for every $$x$$ (this finiteness condition can maybe be relaxed in some form for what we're doing here, but for now we'll impose it).
 
 Let $$f$$ be an arbitrary function whose domain is this same set and whose codomain is some abelian monoid (it may as well be the mapping into the free abelian monoid upon this set), which we will describe using additive language.
 

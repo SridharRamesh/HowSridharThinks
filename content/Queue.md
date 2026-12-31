@@ -8,7 +8,7 @@ Suppose also that people show up to the queue as a Poisson process with rate $$\
 
 Let's use $$f$$, $$F$$, and $$\mu$$ to stand for the density, cumulative distribution function, and mean of the distribution prescribing how long an entrant spends in the queue. (We'll allow ourselves to use Dirac densities and the like as well, so the results do not apply only to continuous distributions).
 
-This system is a continuous-time Markov process on the continuous state-space of "Number of people currently in the queue and the amount of time each has spent within it". We can represent a state as a set $$T = \{(t_1, s_1), \ldots, (t_{ \vert T \vert }, s_{ \vert T \vert })\}$$ where $$ \vert T \vert  \leq C$$, with $$t_i$$ representing the time someone has spent already in the queue and $$s_i$$ representing the remaining time till they leave the queue.
+This system is a continuous-time Markov process on the continuous state-space of "Number of people currently in the queue and the amount of time each has spent within it". We can represent a state as a set $$T = \\{(t_1, s_1), \ldots, (t_{ \vert T \vert }, s_{ \vert T \vert })\\}$$ where $$ \vert T \vert  \leq C$$, with $$t_i$$ representing the time someone has spent already in the queue and $$s_i$$ representing the remaining time till they leave the queue.
 
 This actually keeps track of more information than we need for evolving the dynamics; just keeping track of $$t_i$$ would suffice, using suitable stochastic dynamics for determining queue exits. But the result for this full information is pretty, so I might as well show it.
 
@@ -24,11 +24,11 @@ Most states $$T$$ have two edges in and two edges out: You can age into them or 
 
 In our distribution $$p$$, because it is constant as all $$t_i$$ go up and all $$s_i$$ go down by the same amount, the flow into such a node via aging matches the flow out of that node by aging; the purely aging dynamics do not change the value of such a node.
 
-The flow into a node by queue exit and the flow out of a node by queue entrance also match up: If $$ \vert T \vert  = C$$, these are both impossible. Otherwise, the rate of queue exit taking us to $$ T $$ is the integral over all $$(t, 0)$$ of $$p( T  \cup \{(t, 0)\} dt$$, which comes to $$\lambda p( T )$$. This matches the rate of queue arrival taking us out of state $$ T $$. [TODO: Be careful about the dt ds in (t, 0) here and in general]
+The flow into a node by queue exit and the flow out of a node by queue entrance also match up: If $$ \vert T \vert  = C$$, these are both impossible. Otherwise, the rate of queue exit taking us to $$ T $$ is the integral over all $$(t, 0)$$ of $$p( T  \cup \\{(t, 0)\\} dt$$, which comes to $$\lambda p( T )$$. This matches the rate of queue arrival taking us out of state $$ T $$. [TODO: Be careful about the dt ds in (t, 0) here and in general]
 
-There are some special states that cannot be aged into or aged out of. If a state has a $$t_i = 0$$, it cannot be aged into, but it CAN be queue arrivaled into. The amount of density which flows out of such $$T \cup \{0, s\}$$ by aging is all of $$p(T \cup \{0, s\})$$. And the queue arrivals come at exactly the rate to balance all the density aging out: The rate of queue arrivals into $$T \cup \{0, s\}$$ is $$\lambda f(s) p(T) = p(T \cup \{0, s\})$$.
+There are some special states that cannot be aged into or aged out of. If a state has a $$t_i = 0$$, it cannot be aged into, but it CAN be queue arrivaled into. The amount of density which flows out of such $$T \cup \\{0, s\\}$$ by aging is all of $$p(T \cup \\{0, s\\})$$. And the queue arrivals come at exactly the rate to balance all the density aging out: The rate of queue arrivals into $$T \cup \\{0, s\\}$$ is $$\lambda f(s) p(T) = p(T \cup \\{0, s\\})$$.
 
-If a state has a $$s_i = 0$$, it cannot be aged out of, but it WILL be queue exited out of. Here, aging in and queue exiting out exactly balance out. The amount of density which ages into such $$T \cup \{t, 0\}$$ is precisely $$p(T \cup \{t, 0\})$$, by the constantness of $$p$$ with respect to aging. And all density in such $$T \cup \{t, 0\}$$ will immediately queue exit out, so the amount which flows out is the same $$p(T \cup \{t, 0\})$$.
+If a state has a $$s_i = 0$$, it cannot be aged out of, but it WILL be queue exited out of. Here, aging in and queue exiting out exactly balance out. The amount of density which ages into such $$T \cup \\{t, 0\\}$$ is precisely $$p(T \cup \\{t, 0\\})$$, by the constantness of $$p$$ with respect to aging. And all density in such $$T \cup \\{t, 0\\}$$ will immediately queue exit out, so the amount which flows out is the same $$p(T \cup \\{t, 0\\})$$.
 
 Thus, everything is in perfect balance and $$p$$ is indeed stationary, as claimed.
 

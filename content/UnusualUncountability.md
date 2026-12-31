@@ -5,7 +5,10 @@ date: 2020-4-22
 Everyone knows the diagonalization proof of uncountability. Some are familiar with other uncountability proofs as well; e.g., Cantor's original proof of the uncountability of R [TODO: discuss this, relate it to the diagonalization proof] [TODO: Discuss all the famed antinomies and how they become uncountability proofs; e.g., Burali-Forti/Mirimanoff]. Here's one I came up with which I've never seen anyone else mention, though:
 <!--more-->
 
-\[Edited to add in 2026: Alas, there's nothing new under the sun. See https://arxiv.org/abs/0901.0446 for a similar uncountability proof by Eliahu Levy (inspired by Bourbaki's proof of chapter 1, section 2, Proposition 2, from "Fonctions d'une variable reelle", though that proposition concerning the mean value theorem is in very different and more specific terms, and not framed as an uncountability proof).\]
+\[Edited to add in 2026: Alas, there's nothing new under the sun. See <https://arxiv.org/abs/0901.0446> for a similar uncountability proof by Eliahu Levy (inspired by Bourbaki's proof of chapter 1, section 2, Proposition 2, from "Fonctions d'une variable reelle", though that proposition concerning the mean value theorem is in very different and more specific terms, and not framed as an uncountability proof).
+
+Also, see [this](https://mathoverflow.net/questions/364265/is-it-consistent-to-have-a-function-that-is-sensitive-to-subset-relation-from-th/364544#364544) MathOverflow question and answer from a few months after this blog post, giving the same result as the below lemma.
+\]
 
 ***
 
@@ -21,7 +24,7 @@ Say a well-ordered subset of $$X$$ is inductive if each value within it is equal
 
 It is easy to show that, for any two inductive sets, one is an initial segment of the other. Using this, it is then easy to show that the union of any collection of inductive sets is itself inductive. Using this, we can take the union of all inductive sets, to find a maximum inductive set.
 
-Furthermore, applying $$F$$ to any inductive set yields a value at least as large as all the elements of the inductive set (since each element within the inductive set is $$F$$ applied to some subset of the inductive set). Thus, for any inductive set $$S$$, we have that $$S \cup \{F(S)\}$$ is also an inductive set. When $$S$$ is the maximum inductive set, we must therefore have that $$S = S \cup \{F(S)\}$$, and thus that $$F(S)$$ is itself the maximum element of $$S$$. But then $$F(S)$$ must equal $$F(S - F(S))$$, which is the violation of strict monotonicity that we sought.
+Furthermore, applying $$F$$ to any inductive set yields a value at least as large as all the elements of the inductive set (since each element within the inductive set is $$F$$ applied to some subset of the inductive set). Thus, for any inductive set $$S$$, we have that $$S \cup \\{F(S)\\}$$ is also an inductive set. When $$S$$ is the maximum inductive set, we must therefore have that $$S = S \cup \\{F(S)\\}$$, and thus that $$F(S)$$ is itself the maximum element of $$S$$. But then $$F(S)$$ must equal $$F(S - F(S))$$, which is the violation of strict monotonicity that we sought.
 
 Note that we can still carry out this argument even if $$X$$ has no particular presumed partial order. We can define an inductive subset of $$X$$ as one which admits _some_ well-ordering such that each value within it is equal to $$F$$ applied to the set of lesser values within it. We can still show the same facts about inductive sets as above (in particular, for any two inductive sets, one is an initial segment of the other, and thus there is at most one way to order a given set as an inductive set), and thus conclude that there is a largest inductive set $$S$$, and that this $$S$$ has a maximum element equal to both $$F(S)$$ and $$F(S - F(S))$$.
 
